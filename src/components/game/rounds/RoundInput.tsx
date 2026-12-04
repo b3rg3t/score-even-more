@@ -28,9 +28,10 @@ export const RoundInput: FC<IRoundInput> = ({
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setTimeout(() => {
-      inputRef!.current!.focus();
+    const focusTimeout = setTimeout(() => {
+      inputRef.current?.focus();
     }, 100);
+    return () => clearTimeout(focusTimeout);
   });
 
   useEffect(() => {

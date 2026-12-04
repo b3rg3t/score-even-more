@@ -22,9 +22,13 @@ Use the project scripts from the repo root:
 - `npm run dev` — start the Vite dev server
 - `npm run build` — run TypeScript compilation and then `vite build`
 - `npm run lint` — run ESLint across the project
+- `npm test` — run all Vitest tests with coverage
+- `npx vitest --run src/path/to/File.test.tsx` — run a focused test file
 - `npm run serve` — preview the production build locally
 
-There is no dedicated test script and no test files in this repo, so there is no standard "single test" command to run. For a single-file validation pass, use ESLint directly on a file, for example:
+After every code update, run both `npm run lint` and `npm test` before completing the task. Fix failures caused by the change; if either command remains blocked by unrelated issues, report that clearly.
+
+For a single-file lint pass, use ESLint directly on a file, for example:
 
 - `npx eslint src/components/game/scoreboard/Scoreboard.tsx`
 
@@ -32,6 +36,23 @@ If you need a quick repo-level validation step before finishing a change, prefer
 
 - `npm run build`
 - `npm run lint`
+- `npm test`
+
+## Testing and coverage requirements
+
+- Project test coverage must not fall below 80%.
+- When adding new logic, add or update tests to cover the new behavior and relevant edge cases.
+- Keep each test focused on the behavior of the unit under test; avoid combining unrelated components in one test.
+- Component tests should use Vitest and React Testing Library. Import Vitest APIs explicitly; the project does not enable Vitest globals.
+- The default Vitest environment is `node`. Add `// @vitest-environment jsdom` at the top of a test file when it renders React or uses browser APIs.
+
+## Test file placement and setup
+
+- Place a component test next to the component it tests, in the same feature folder, using the component name and `.test.tsx` suffix (for example, `src/components/game/rounds/RoundInput.test.tsx`).
+- A parent component's test may cover child components when verifying the parent's integrated flow. Otherwise, give each component its own neighboring test file.
+- Place tests for non-component modules next to the implementation they test, using `.test.ts` or `.test.tsx` as appropriate (for example, `SortByCreated.test.ts` beside `SortByCreated.ts`).
+- Use `setupComponentTest()` from `src/components/componentTestUtils.tsx` for component tests that need the shared localStorage, random-number, and cleanup setup. Use `renderWithStore()` from the same helper when the component needs Redux; use Testing Library's `render()` for components that do not.
+- Keep test data and mocks typed with the existing models. Prefer accessible queries such as `getByRole`, `getByLabelText`, and `getByTitle` over implementation-specific selectors when practical.
 
 ## Architecture and state flow
 

@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { VitePWA, VitePWAOptions } from "vite-plugin-pwa";
 
@@ -65,5 +65,26 @@ export default defineConfig({
   },
   server: {
     open: "/",
+  },
+  test: {
+    environment: "node",
+    watch: false,
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: [
+        "src/models/*",
+        "src/__mocks__/*",
+        "src/main.tsx",
+        "vite-env.d.ts",
+        "src/localization/*",
+      ],
+      thresholds: {
+        statements: 40,
+        branches: 20,
+        functions: 40,
+        lines: 40,
+      },
+    },
   },
 });

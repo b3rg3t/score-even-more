@@ -129,12 +129,14 @@ const updateGameRemovePlayer = (
 ): IGame => {
   const updatedGame = {
     ...game,
-    rounds: game.rounds.map((player) => {
-      if (player.score?.[playerId] && isZeroOrNumber(player.score[playerId])) {
-        delete player.score[playerId];
-        return player;
+    rounds: game.rounds.map((round) => {
+      const score = round.score?.[playerId];
+      if (score !== undefined && isZeroOrNumber(score)) {
+        const remainingScores = { ...round.score };
+        delete remainingScores[playerId];
+        return { ...round, score: remainingScores };
       }
-      return player;
+      return round;
     }),
     playerIds: game.playerIds.filter((player) => player !== playerId),
   };
