@@ -96,6 +96,11 @@ export const RoundInput: FC<IRoundInput> = ({
         min={-999}
         max={999}
         onChange={handleOnChange}
+        onFocus={() => {
+          if (inputScore === "0") {
+            setInputScore("");
+          }
+        }}
         className="form-control px-1 text-center input-score"
         style={{ width: inputWidth }}
       />
