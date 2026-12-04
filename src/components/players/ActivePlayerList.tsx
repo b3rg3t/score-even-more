@@ -1,4 +1,4 @@
-import { type DragEvent, type FC, useRef } from "react";
+import { type DragEvent, type FC, useRef, useState } from "react";
 import { FaGripVertical, FaTimes } from "react-icons/fa";
 import { type IActivePlayerList } from "../../models/interface/IActivePlayerList";
 import { text } from "../../localization/eng";
@@ -11,6 +11,12 @@ export const ActivePlayerList: FC<IActivePlayerList> = ({
   playerList,
 }) => {
   const draggedPlayerId = useRef<TPlayer["playerId"] | null>(null);
+  const [activeDragPlayerId, setActiveDragPlayerId] = useState<
+    TPlayer["playerId"] | null
+  >(null);
+  const [dropTargetPlayerId, setDropTargetPlayerId] = useState<
+    TPlayer["playerId"] | null
+  >(null);
 
   if (!playerList?.length) {
     return <></>;
@@ -55,22 +61,28 @@ export const ActivePlayerList: FC<IActivePlayerList> = ({
       {playerList.map((player) => (
         <li
           key={player.playerId}
-          className="d-flex align-items-center gap-1 w-100 ps-2 pe-1 py-1 rounded-pill text-white border border-1 shadow-sm"
+          className={`d-flex align-items-center gap-1 w-100 ps-2 pe-1 py-1 rounded-pill text-white border border-1 shadow-sm ${
+            activeDragPlayerId === player.playerId ? "opacity-50" : ""
+          } ${dropTargetPlayerId === player.playerId ? "border-warning border-3" : "border-3"}`}
           draggable={Boolean(onReorderPlayers)}
           onDragStart={(event) => {
             draggedPlayerId.current = player.playerId;
+            setActiveDragPlayerId(player.playerId);
             event.dataTransfer.effectAllowed = "move";
             event.dataTransfer.setData("text/plain", player.playerId);
           }}
           onDragOver={(event) => {
             if (onReorderPlayers) {
               event.preventDefault();
+              setDropTargetPlayerId(player.playerId);
               event.dataTransfer.dropEffect = "move";
             }
           }}
           onDrop={(event) => handleDrop(event, player.playerId)}
           onDragEnd={() => {
             draggedPlayerId.current = null;
+            setActiveDragPlayerId(null);
+            setDropTargetPlayerId(null);
           }}
           style={{
             background:

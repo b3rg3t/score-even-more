@@ -53,8 +53,8 @@ This means the safe pattern for changes is:
 
 Use the following conventions when changing styles:
 
-- Prefer Bootstrap utility classes before custom SCSS.
-- Only add custom SCSS when Bootstrap utilities cannot express the design.
+- Always use existing Bootstrap classes, utilities, and components whenever they can express the requested layout or styling. Check for a suitable Bootstrap class before adding or changing CSS/SCSS.
+- Add custom SCSS only when Bootstrap cannot express the required behavior or appearance.
 - Keep feature styles scoped to the feature root with the established BEM-like naming (`__` for elements, `--` for modifiers).
 - Avoid broad global selectors in feature stylesheets; keep intentional app-wide rules in `src/styles/App.scss`.
 - Reuse the existing purple / neutral visual language, rounded cards, borders, subtle shadows, and `rem`-based sizing.
