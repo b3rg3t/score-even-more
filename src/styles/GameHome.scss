@@ -259,6 +259,7 @@
 }
 
 .game-item {
+  flex: 0 0 auto;
   min-width: 0;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.75);
